@@ -56,6 +56,7 @@ Outside of work, I'm a big **Formula 1** fan 🏎️. Engineering, data and spee
 <tr><td valign="top">2023 – 2026</td><td valign="top"><b>R&D Engineer</b>, electronics, mechanics and software</td><td valign="top">Tech Lab Development</td></tr>
 <tr><td valign="top">2022 – 2024</td><td valign="top"><b>R&D Researcher and Developer</b>, Altium, SolidWorks, ISO 9001</td><td valign="top">Verin</td></tr>
 <tr><td valign="top">2018 – 2022</td><td valign="top"><b>Mechatronics Developer</b>, PCB design and firmware</td><td valign="top">Tecnohold</td></tr>
+<tr><td valign="top">2019 – 2020</td><td valign="top"><b>Soldier, Brazilian Army</b>, CAD designer in the technical (engineering) division of a telecommunications unit, 3rd Area Telematics Center</td><td valign="top">Brazilian Army, São Paulo</td></tr>
 </tbody>
 </table>
 
@@ -70,6 +71,10 @@ Outside of work, I'm a big **Formula 1** fan 🏎️. Engineering, data and spee
 <tr><td valign="top">🔥 <b>Fire alarm projects</b></td><td valign="top">Hardware and firmware for fire detection and alarm systems</td><td valign="top">Altium · Firmware</td></tr>
 <tr><td valign="top">💡 <b>Lighting projects</b></td><td valign="top">Electronics and firmware for lighting systems</td><td valign="top">Hardware · Firmware</td></tr>
 <tr><td valign="top">📡 <b>IoT projects</b></td><td valign="top">Connected devices, telemetry and remote monitoring</td><td valign="top">LoRa · NB-IoT · MQTT · OTA</td></tr>
+<tr><td valign="top">📐 <b>CAD projects</b></td><td valign="top">Mechanical design of enclosures, brackets, fixtures and assemblies, technical drawings and 3D-printed parts</td><td valign="top">SolidWorks · Fusion 360 · AutoCAD</td></tr>
+<tr><td valign="top">🏠 <b>White goods</b></td><td valign="top">Hardware and firmware for home appliances (white goods)</td><td valign="top">Altium · C · Firmware</td></tr>
+<tr><td valign="top">🛰️ <b>Nanosatellite</b></td><td valign="top">Nanosatellite (CubeSat) development: onboard electronics, RF link and ground data platform</td><td valign="top">RF · Embedded · Python</td></tr>
+<tr><td valign="top">📶 <b>Telecommunications</b></td><td valign="top">Wireless and wired communication links for embedded devices</td><td valign="top">LoRa / LoRaWAN · NB-IoT · RF 433 / 868 / 915 MHz · RS-485 (Modbus RTU) · CAN · BLE · Wi-Fi · UART / SPI / I²C</td></tr>
 </tbody>
 </table>
 
@@ -107,6 +112,7 @@ Fora do trabalho, sou grande fã de **Fórmula 1** 🏎️. Engenharia, dados e 
 <tr><td valign="top">2023 – 2026</td><td valign="top"><b>Engenheiro de P&D</b>, eletrônica, mecânica e software</td><td valign="top">Tech Lab Development</td></tr>
 <tr><td valign="top">2022 – 2024</td><td valign="top"><b>Pesquisador e Desenvolvedor de P&D</b>, Altium, SolidWorks, ISO 9001</td><td valign="top">Verin</td></tr>
 <tr><td valign="top">2018 – 2022</td><td valign="top"><b>Desenvolvedor Mecatrônico</b>, projeto de PCB e firmware</td><td valign="top">Tecnohold</td></tr>
+<tr><td valign="top">2019 – 2020</td><td valign="top"><b>Soldado, Exército Brasileiro</b>, projetista CAD na divisão técnica (engenharia) de unidade de telecomunicações, 3º Centro de Telemática de Área</td><td valign="top">Exército Brasileiro, São Paulo</td></tr>
 </tbody>
 </table>
 
@@ -121,6 +127,10 @@ Fora do trabalho, sou grande fã de **Fórmula 1** 🏎️. Engenharia, dados e 
 <tr><td valign="top">🔥 <b>Projetos de alarme de incêndio</b></td><td valign="top">Hardware e firmware para sistemas de detecção e alarme de incêndio</td><td valign="top">Altium · Firmware</td></tr>
 <tr><td valign="top">💡 <b>Projetos de iluminação</b></td><td valign="top">Eletrônica e firmware para sistemas de iluminação</td><td valign="top">Hardware · Firmware</td></tr>
 <tr><td valign="top">📡 <b>Projetos IoT</b></td><td valign="top">Dispositivos conectados, telemetria e monitoramento remoto</td><td valign="top">LoRa · NB-IoT · MQTT · OTA</td></tr>
+<tr><td valign="top">📐 <b>Projetos de CAD</b></td><td valign="top">Projeto mecânico de caixas, suportes, dispositivos e montagens, desenhos técnicos e peças para impressão 3D</td><td valign="top">SolidWorks · Fusion 360 · AutoCAD</td></tr>
+<tr><td valign="top">🏠 <b>Linha branca</b></td><td valign="top">Hardware e firmware para eletrodomésticos de linha branca</td><td valign="top">Altium · C · Firmware</td></tr>
+<tr><td valign="top">🛰️ <b>Nanossatélite</b></td><td valign="top">Desenvolvimento de nanossatélite (CubeSat): eletrônica embarcada, enlace de RF e plataforma de dados em solo</td><td valign="top">RF · Embarcados · Python</td></tr>
+<tr><td valign="top">📶 <b>Telecomunicações</b></td><td valign="top">Enlaces de comunicação com e sem fio para dispositivos embarcados</td><td valign="top">LoRa / LoRaWAN · NB-IoT · RF 433 / 868 / 915 MHz · RS-485 (Modbus RTU) · CAN · BLE · Wi-Fi · UART / SPI / I²C</td></tr>
 </tbody>
 </table>
 
@@ -158,6 +168,7 @@ Fuera del trabajo, soy un gran aficionado a la **Fórmula 1** 🏎️. Ingenier�
 <tr><td valign="top">2023 – 2026</td><td valign="top"><b>Ingeniero de I+D</b>, electrónica, mecánica y software</td><td valign="top">Tech Lab Development</td></tr>
 <tr><td valign="top">2022 – 2024</td><td valign="top"><b>Investigador y Desarrollador de I+D</b>, Altium, SolidWorks, ISO 9001</td><td valign="top">Verin</td></tr>
 <tr><td valign="top">2018 – 2022</td><td valign="top"><b>Desarrollador Mecatrónico</b>, diseño de PCB y firmware</td><td valign="top">Tecnohold</td></tr>
+<tr><td valign="top">2019 – 2020</td><td valign="top"><b>Soldado, Ejército Brasileño</b>, proyectista CAD en la división técnica (ingeniería) de una unidad de telecomunicaciones, 3.º Centro de Telemática de Área</td><td valign="top">Ejército Brasileño, São Paulo</td></tr>
 </tbody>
 </table>
 
@@ -172,6 +183,10 @@ Fuera del trabajo, soy un gran aficionado a la **Fórmula 1** 🏎️. Ingenier�
 <tr><td valign="top">🔥 <b>Proyectos de alarma de incendio</b></td><td valign="top">Hardware y firmware para sistemas de detección y alarma de incendios</td><td valign="top">Altium · Firmware</td></tr>
 <tr><td valign="top">💡 <b>Proyectos de iluminación</b></td><td valign="top">Electrónica y firmware para sistemas de iluminación</td><td valign="top">Hardware · Firmware</td></tr>
 <tr><td valign="top">📡 <b>Proyectos IoT</b></td><td valign="top">Dispositivos conectados, telemetría y monitorización remota</td><td valign="top">LoRa · NB-IoT · MQTT · OTA</td></tr>
+<tr><td valign="top">📐 <b>Proyectos de CAD</b></td><td valign="top">Diseño mecánico de carcasas, soportes, utillajes y ensamblajes, planos técnicos y piezas para impresión 3D</td><td valign="top">SolidWorks · Fusion 360 · AutoCAD</td></tr>
+<tr><td valign="top">🏠 <b>Línea blanca</b></td><td valign="top">Hardware y firmware para electrodomésticos de línea blanca</td><td valign="top">Altium · C · Firmware</td></tr>
+<tr><td valign="top">🛰️ <b>Nanosatélite</b></td><td valign="top">Desarrollo de nanosatélite (CubeSat): electrónica embarcada, enlace de RF y plataforma de datos en tierra</td><td valign="top">RF · Embebidos · Python</td></tr>
+<tr><td valign="top">📶 <b>Telecomunicaciones</b></td><td valign="top">Enlaces de comunicación inalámbricos y cableados para dispositivos embebidos</td><td valign="top">LoRa / LoRaWAN · NB-IoT · RF 433 / 868 / 915 MHz · RS-485 (Modbus RTU) · CAN · BLE · Wi-Fi · UART / SPI / I²C</td></tr>
 </tbody>
 </table>
 
@@ -196,7 +211,12 @@ Fuera del trabajo, soy un gran aficionado a la **Fórmula 1** 🏎️. Ingenier�
 ![Altium](https://img.shields.io/badge/Altium%20Designer-A5915F?style=flat-square)
 ![KiCad](https://img.shields.io/badge/KiCad-314CB0?style=flat-square&logo=kicad&logoColor=white)
 ![SolidWorks](https://img.shields.io/badge/SolidWorks-E2231A?style=flat-square)
+![Fusion 360](https://img.shields.io/badge/Fusion%20360-F58025?style=flat-square&logo=autodesk&logoColor=white)
+![AutoCAD](https://img.shields.io/badge/AutoCAD-E51050?style=flat-square&logo=autodesk&logoColor=white)
 ![MQTT](https://img.shields.io/badge/MQTT-660066?style=flat-square&logo=mqtt&logoColor=white)
+![LoRa](https://img.shields.io/badge/LoRa%20%2F%20LoRaWAN-1E88E5?style=flat-square)
+![NB-IoT](https://img.shields.io/badge/NB--IoT-0B8457?style=flat-square)
+![RS-485](https://img.shields.io/badge/RS--485%20%2F%20Modbus-555555?style=flat-square)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 
 ## 📫 Contact · Contato · Contacto
