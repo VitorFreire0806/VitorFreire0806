@@ -403,7 +403,7 @@ def smith(cx, cy, R):
     d = "M " + " L ".join(f"{n(a)} {n(b)}" for a, b in pts)
     out.append(f'<path d="{d}" stroke="{COPPER}" stroke-width="2.2" stroke-linecap="round" fill="none" '
                f'stroke-dasharray="520" stroke-dashoffset="520">'
-               f'<animate attributeName="stroke-dashoffset" dur="6s" repeatCount="indefinite" values="520;0;0;520" '
+               f'<animate attributeName="stroke-dashoffset" dur="3s" repeatCount="indefinite" values="520;0;0;520" '
                f'keyTimes="0;.45;.85;1"/></path>')
     lx, ly = pts[0]
     out.append(f'<circle cx="{n(lx)}" cy="{n(ly)}" r="4.5" fill="{COPPER}"/>')
@@ -428,31 +428,44 @@ def globe(cx, cy, R):
         hw = R * math.cos(math.radians(lat))
         op = .45 if lat == 0 else .2
         out.append(f'<line x1="{n(cx - hw)}" y1="{n(y)}" x2="{n(cx + hw)}" y2="{n(y)}" stroke="{ACC}" stroke-opacity="{op}"/>')
-    # meridianos a rodar (período = espaçamento de 20°, por isso o laço é contínuo)
+    # rotação completa em D segundos; os meridianos repetem-se a cada 20°, por isso o laço deles dura D·20/360
+    D, F = 24, 72
     steps = 12
     for k in range(9):
         vals = [n(R * abs(math.sin(math.radians(k * 20 + 20 * s / steps)))) for s in range(steps + 1)]
         out.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{vals[0]}" ry="{R}" stroke="{ACC}" stroke-opacity=".22">'
-                   f'<animate attributeName="rx" dur="9s" repeatCount="indefinite" values="{";".join(vals)}"/></ellipse>')
-    # pontos (hemisfério visível, projeção ortográfica)
+                   f'<animate attributeName="rx" dur="{D * 20 / 360:.3f}s" repeatCount="indefinite" values="{";".join(vals)}"/></ellipse>')
+
+    def track(lat, lon0):
+        xs, ops = [], []
+        for s in range(F + 1):
+            lon = math.radians(lon0 + 360 * s / F)
+            xs.append(cx + R * math.cos(math.radians(lat)) * math.sin(lon))
+            vis = math.cos(math.radians(lat)) * math.cos(lon)
+            ops.append(f"{(.25 + .7 * vis) if vis > 0 else 0:.2f}")
+        return xs, ops
+
+    # pontos sobre a esfera inteira; só os do lado da frente aparecem
     rnd = random.Random(11)
-    for i in range(70):
-        lat = math.degrees(math.asin(rnd.uniform(-1, 1)))
-        lon = rnd.uniform(-90, 90)
-        x = cx + R * math.cos(math.radians(lat)) * math.sin(math.radians(lon))
+    for i in range(120):
+        lat = math.degrees(math.asin(rnd.uniform(-.97, .97)))
+        lon0 = rnd.uniform(-180, 180)
+        xs, ops = track(lat, lon0)
         y = cy - R * math.sin(math.radians(lat))
-        depth = math.cos(math.radians(lat)) * math.cos(math.radians(lon))
-        tw = anim("opacity", round(rnd.uniform(2.5, 5), 1), [.9, .25, .9], begin=round(rnd.uniform(0, 3), 1)) if i % 4 == 0 else ""
-        out.append(f'<rect x="{n(x - 1.2)}" y="{n(y - 1.2)}" width="2.4" height="2.4" fill="{ACC_L}" '
-                   f'opacity="{.25 + .65 * depth:.2f}">{tw}</rect>')
-    # Faro (37.02° N), colocado um pouco à esquerda do centro
-    fx = cx + R * math.cos(math.radians(37.02)) * math.sin(math.radians(-18))
-    fy = cy - R * math.sin(math.radians(37.02))
-    out.append(f'<circle cx="{n(fx)}" cy="{n(fy)}" r="4" fill="{COPPER}"/>'
+        out.append(f'<rect x="{n(xs[0] - 1.2)}" y="{n(y - 1.2)}" width="2.4" height="2.4" fill="{ACC_L}" opacity="{ops[0]}">'
+                   f'{anim("x", D, [n(v - 1.2) for v in xs])}{anim("opacity", D, ops)}</rect>')
+    # Faro (37.02° N) gira junto com o globo
+    flat = 37.02
+    xs, ops = track(flat, -18)
+    fx, fy = xs[0], cy - R * math.sin(math.radians(flat))
+    dx = ";".join(f"{n(v - fx)} 0" for v in xs)
+    out.append(f'<g opacity="{ops[0]}">{anim("opacity", D, [min(1, float(o) * 1.4) for o in ops])}'
+               f'<animateTransform attributeName="transform" type="translate" dur="{D}s" repeatCount="indefinite" values="{dx}"/>'
+               f'<circle cx="{n(fx)}" cy="{n(fy)}" r="4" fill="{COPPER}"/>'
                f'<circle cx="{n(fx)}" cy="{n(fy)}" r="4" stroke="{COPPER}">{anim("r", 2.2, [4, 16])}'
-               f'{anim("stroke-opacity", 2.2, [.9, 0])}</circle>')
-    out.append(f'<line x1="{n(fx + 5)}" y1="{n(fy - 5)}" x2="{n(fx + 40)}" y2="{n(fy - 34)}" stroke="{COPPER}" stroke-opacity=".7"/>')
-    out.append(t(fx + 46, fy - 36, "Faro", 12.5, 700, COPPER))
+               f'{anim("stroke-opacity", 2.2, [.9, 0])}</circle>'
+               f'<line x1="{n(fx + 5)}" y1="{n(fy - 5)}" x2="{n(fx + 30)}" y2="{n(fy - 24)}" stroke="{COPPER}" stroke-opacity=".7"/>'
+               f'{t(fx + 34, fy - 26, "Faro", 12.5, 700, COPPER)}</g>')
     return "".join(out)
 
 
