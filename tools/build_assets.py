@@ -104,50 +104,140 @@ def cubesat(cx, cy, k, uid="s"):
     return "".join(out)
 
 
+# ───────────────────────── 3D (wireframes em rotação) ─────────────────────────
+TAU = math.tau
+
+
+def rotate(p, ax, ay, az=0.0):
+    x, y, z = p
+    c, s = math.cos(ax), math.sin(ax)
+    y, z = y * c - z * s, y * s + z * c
+    c, s = math.cos(ay), math.sin(ay)
+    x, z = x * c + z * s, -x * s + z * c
+    c, s = math.cos(az), math.sin(az)
+    x, y = x * c - y * s, x * s + y * c
+    return x, y, z
+
+
+def project(p, cx, cy, scale, dist=4.0):
+    x, y, z = p
+    k = dist / (dist - z)
+    return cx + x * scale * k, cy + y * scale * k, z
+
+
+def icosahedron():
+    phi = (1 + 5 ** 0.5) / 2
+    v = []
+    for a in (-1, 1):
+        for b in (-phi, phi):
+            v += [(0, a, b), (a, b, 0), (b, 0, a)]
+    ln = math.sqrt(1 + phi * phi)
+    v = [(x / ln, y / ln, z / ln) for x, y, z in v]
+    e = [(i, j) for i in range(12) for j in range(i + 1, 12) if abs(math.dist(v[i], v[j]) - 2 / ln) < 1e-6]
+    return v, e
+
+
+def octahedron(s=0.5):
+    v = [(s, 0, 0), (-s, 0, 0), (0, s, 0), (0, -s, 0), (0, 0, s), (0, 0, -s)]
+    e = [(i, j) for i in range(6) for j in range(i + 1, 6) if abs(math.dist(v[i], v[j]) - s * 2 ** 0.5) < 1e-6]
+    return v, e
+
+
+def wireframe(verts, edges, cx, cy, scale, frames, dur, angles, color, width, op=(0.1, 1.0), dot_r=0.0):
+    P = []
+    for i in range(frames + 1):
+        ax, ay, az = angles(i / frames)
+        P.append([project(rotate(v, ax, ay, az), cx, cy, scale) for v in verts])
+
+    def depth(z):
+        return f"{op[0] + (op[1] - op[0]) * (z + 1) / 2:.2f}"
+
+    out = []
+    for a, b in edges:
+        ds = [f"M{n(P[f][a][0])} {n(P[f][a][1])}L{n(P[f][b][0])} {n(P[f][b][1])}" for f in range(frames + 1)]
+        os_ = [depth((P[f][a][2] + P[f][b][2]) / 2) for f in range(frames + 1)]
+        out.append(f'<path d="{ds[0]}" stroke="{color}" stroke-width="{width}" stroke-linecap="round">'
+                   f'{anim("d", dur, ds)}{anim("stroke-opacity", dur, os_)}</path>')
+    if dot_r:
+        for k in range(len(verts)):
+            xs = [n(P[f][k][0]) for f in range(frames + 1)]
+            ys = [n(P[f][k][1]) for f in range(frames + 1)]
+            os_ = [depth(P[f][k][2]) for f in range(frames + 1)]
+            out.append(f'<circle cx="{xs[0]}" cy="{ys[0]}" r="{dot_r}" fill="{ACC_L}">'
+                       f'{anim("cx", dur, xs)}{anim("cy", dur, ys)}{anim("opacity", dur, os_)}</circle>')
+    return "".join(out)
+
+
+def orbit_lines(cx, cy, rings, seed=1):
+    """Elipses finas com um ponto a percorrer cada uma."""
+    rnd = random.Random(seed)
+    out = []
+    for rx, ry, rot, dur in rings:
+        path = f"M{n(cx - rx)} {cy}a{rx} {ry} 0 1 0 {2 * rx} 0a{rx} {ry} 0 1 0 {-2 * rx} 0"
+        b = rnd.uniform(0, dur)
+        out.append(f'<g transform="rotate({rot} {cx} {cy})"><ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" '
+                   f'stroke="#FFFFFF" stroke-opacity=".07"/>'
+                   f'<circle r="9" fill="{ACC}" opacity=".14"><animateMotion dur="{dur}s" begin="-{b:.1f}s" '
+                   f'repeatCount="indefinite" path="{path}"/></circle>'
+                   f'<circle r="2.6" fill="{ACC_L}"><animateMotion dur="{dur}s" begin="-{b:.1f}s" '
+                   f'repeatCount="indefinite" path="{path}"/></circle></g>')
+    return "".join(out)
+
+
+FADE = (".f{opacity:0;animation:in .9s cubic-bezier(.2,.7,.2,1) forwards}"
+        "@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}")
+
+
+def fade(i: int, inner: str) -> str:
+    return f'<g class="f" style="animation-delay:{0.12 * i:.2f}s">{inner}</g>'
+
+
 # ───────────────────────── header ─────────────────────────
 def header():
     h = 460
-    body = [f'<defs>{glow_defs()}<radialGradient id="hb" cx=".78" cy=".45" r=".55">'
-            f'<stop offset="0" stop-color="{ACC}" stop-opacity=".13"/><stop offset="1" stop-color="{ACC}" stop-opacity="0"/>'
-            f'</radialGradient><clipPath id="hc"><rect width="{W}" height="{h}" rx="24"/></clipPath></defs>',
-            card(W, h, 24, BG, EDGE), f'<g clip-path="url(#hc)"><rect width="{W}" height="{h}" fill="url(#hb)"/>']
-    # grelha tipo PCB ao fundo
-    for x in range(600, W, 40):
-        body.append(f'<line x1="{x}" y1="0" x2="{x}" y2="{h}" stroke="{ACC}" stroke-opacity=".035"/>')
-    for y in range(20, h, 40):
-        body.append(f'<line x1="600" y1="{y}" x2="{W}" y2="{y}" stroke="{ACC}" stroke-opacity=".035"/>')
-    body.append(stars(620, 30, 1180, 430, 46, 7))
-    # órbita
-    cx, cy = 930, 238
-    orbit = "M 690 262 A 245 70 -10 1 1 1170 214 A 245 70 -10 1 1 690 262"
-    body.append(f'<path id="orb" d="{orbit}" stroke="{ACC}" stroke-opacity=".22" stroke-dasharray="3 7"/>')
-    body.append(f'<circle r="3" fill="{ACC_L}"><animateMotion dur="14s" repeatCount="indefinite">'
-                f'<mpath href="#orb"/></animateMotion></circle>')
-    body.append(f'<ellipse cx="{cx}" cy="{cy + 150}" rx="150" ry="16" fill="{ACC}" fill-opacity=".07"/>')
-    body.append(f'<g>{cubesat(cx, cy, 30, "h")}'
-                f'<animateTransform attributeName="transform" type="translate" values="0 0;0 -7;0 0" dur="6s" '
-                f'repeatCount="indefinite"/></g>')
-    body.append("</g>")
-    # texto
+    cx, cy = 925, 222
+    iv, ie = icosahedron()
+    ov, oe = octahedron(0.5)
+    solid = wireframe(iv, ie, cx, cy, 142, 72, 26,
+                      lambda s: (0.38 + 0.18 * math.sin(TAU * s), TAU * s, 0.1 * math.sin(2 * TAU * s)),
+                      ACC, 1.5, op=(0.08, 0.95), dot_r=2.8)
+    core = wireframe(ov, oe, cx, cy, 142, 72, 26, lambda s: (0.5, -2 * TAU * s, 0.3), "#FFFFFF", 1, op=(0.04, 0.4))
+    defs = (f'<defs>{glow_defs()}'
+            f'<radialGradient id="glow"><stop offset="0" stop-color="{ACC}" stop-opacity=".16"/>'
+            f'<stop offset=".55" stop-color="{ACC}" stop-opacity=".035"/><stop offset="1" stop-color="{ACC}" stop-opacity="0"/>'
+            f'</radialGradient>'
+            f'<linearGradient id="shine" x1="0" x2="1" gradientUnits="objectBoundingBox">'
+            f'<stop offset="0" stop-color="{ACC_D}"/><stop offset=".45" stop-color="{ACC}"/>'
+            f'<stop offset=".55" stop-color="#E6F6FF"/><stop offset=".65" stop-color="{ACC}"/><stop offset="1" stop-color="{ACC_D}"/>'
+            f'<animateTransform attributeName="gradientTransform" type="translate" values="-1 0;1 0" dur="5s" repeatCount="indefinite"/>'
+            f'</linearGradient><clipPath id="hc"><rect width="{W}" height="{h}" rx="24"/></clipPath></defs>')
     p, _ = pill(64, 62, "R&D ENGINEER · FARO, PORTUGAL", GREEN, 11, pulse=True)
-    body.append(p)
-    body.append(t(62, 168, "Vitor Freire", 64, 800, TXT, spacing=-1.5))
-    body.append(t(66, 204, "MECHATRONICS ENGINEER · EMBEDDED SYSTEMS · RF &amp; IOT", 12.5, 800, ACC, spacing=2.6))
-    body.append(t(64, 270, "From the schematic to the radio link,", 29, 700, TXT, spacing=-.4))
-    body.append(f'<text x="64" y="308" font-family="{SANS}" font-size="29" font-weight="700" fill="{TXT}" '
-                f'letter-spacing="-.4">I build hardware that <tspan font-family="{SERIF}" font-style="italic" '
-                f'font-weight="500" fill="{ACC_L}">talks.</tspan></text>')
-    body.append(f'<line x1="64" y1="352" x2="560" y2="352" stroke="{EDGE2}"/>')
+    facts = []
     x = 64
     for i, item in enumerate(["Faro, Portugal", "MSc Electronic Eng. (RF) · UAlg", "Hardware · Firmware · RF"]):
         if i:
-            body.append(f'<circle cx="{n(x + 2)}" cy="384" r="2.6" fill="{ACC}"/>')
-            x += 16
-        body.append(t(x, 389, esc(item), 13, 600, MUTED))
-        x += text_w(item, 13) + 22
+            facts.append(f'<rect x="{n(x)}" y="381" width="6" height="6" fill="{ACC}" transform="rotate(45 {n(x + 3)} 384)"/>')
+            x += 18
+        facts.append(t(x, 389, esc(item), 13.5, 600, MUTED))
+        x += text_w(item, 13.5) + 22
+    text = (fade(0, p)
+            + fade(1, t(62, 170, "Vitor Freire", 72, 800, TXT, spacing=-2.2))
+            + fade(2, t(66, 208, "MECHATRONICS ENGINEER · EMBEDDED SYSTEMS · RF &amp; IOT", 12.5, 800, ACC, spacing=2.6))
+            + fade(3, t(64, 272, "From the schematic to the radio link,", 29, 700, TXT, spacing=-.4)
+                   + f'<text x="64" y="312" font-family="{SANS}" font-size="29" font-weight="700" fill="{TXT}" '
+                     f'letter-spacing="-.4">I build hardware that <tspan font-family="{SERIF}" font-style="italic" '
+                     f'font-weight="500" font-size="34" fill="url(#shine)">talks.</tspan></text>')
+            + fade(4, f'<line x1="64" y1="352" x2="560" y2="352" stroke="{EDGE2}"/>' + "".join(facts)))
+    body = (defs + card(W, h, 24, BG, EDGE)
+            + '<g clip-path="url(#hc)">'
+            + f'<circle cx="{cx}" cy="{cy}" r="340" fill="url(#glow)"/>'
+            + stars(620, 30, 1180, 430, 30, 7)
+            + orbit_lines(760, 236, [(640, 150, -7, 30), (520, 118, 5, 22), (300, 64, -16, 14)])
+            + core + solid + text
+            + f'<rect x="0" y="{h - 1.5}" width="{W}" height="1.5" fill="url(#gH)" opacity=".7"/>'
+            + "</g>")
     write("header.svg", doc(W, h, "Vitor Freire — Mechatronics Engineer, embedded systems, RF and IoT. Faro, Portugal.",
-                            "".join(body), serif=True))
-
+                            body, FADE, serif=True))
 
 # ───────────────────────── botões ─────────────────────────
 def button(name, label, glyph, primary=False):
@@ -244,11 +334,54 @@ def smith(cx, cy, R):
     return "".join(out)
 
 
+def globe(cx, cy, R):
+    """Globo em rotação lenta (meridianos animados), pontos e Faro marcado."""
+    out = [f'<defs><radialGradient id="gg" cx=".42" cy=".38" r=".62"><stop offset="0" stop-color="{ACC}" stop-opacity=".16"/>'
+           f'<stop offset="1" stop-color="{ACC}" stop-opacity=".02"/></radialGradient></defs>',
+           f'<circle cx="{cx}" cy="{cy}" r="{R + 22}" stroke="{EDGE}" stroke-dasharray="2 6"/>',
+           f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="url(#gg)" stroke="{ACC}" stroke-opacity=".6" stroke-width="1.3"/>']
+    # paralelos
+    for lat in (-60, -40, -20, 0, 20, 40, 60):
+        y = cy - R * math.sin(math.radians(lat))
+        hw = R * math.cos(math.radians(lat))
+        op = .45 if lat == 0 else .2
+        out.append(f'<line x1="{n(cx - hw)}" y1="{n(y)}" x2="{n(cx + hw)}" y2="{n(y)}" stroke="{ACC}" stroke-opacity="{op}"/>')
+    # meridianos a rodar (período = espaçamento de 20°, por isso o laço é contínuo)
+    steps = 12
+    for k in range(9):
+        vals = [n(R * abs(math.sin(math.radians(k * 20 + 20 * s / steps)))) for s in range(steps + 1)]
+        out.append(f'<ellipse cx="{cx}" cy="{cy}" rx="{vals[0]}" ry="{R}" stroke="{ACC}" stroke-opacity=".22">'
+                   f'<animate attributeName="rx" dur="9s" repeatCount="indefinite" values="{";".join(vals)}"/></ellipse>')
+    # pontos (hemisfério visível, projeção ortográfica)
+    rnd = random.Random(11)
+    for i in range(70):
+        lat = math.degrees(math.asin(rnd.uniform(-1, 1)))
+        lon = rnd.uniform(-90, 90)
+        x = cx + R * math.cos(math.radians(lat)) * math.sin(math.radians(lon))
+        y = cy - R * math.sin(math.radians(lat))
+        depth = math.cos(math.radians(lat)) * math.cos(math.radians(lon))
+        tw = anim("opacity", round(rnd.uniform(2.5, 5), 1), [.9, .25, .9], begin=round(rnd.uniform(0, 3), 1)) if i % 4 == 0 else ""
+        out.append(f'<rect x="{n(x - 1.2)}" y="{n(y - 1.2)}" width="2.4" height="2.4" fill="{ACC_L}" '
+                   f'opacity="{.25 + .65 * depth:.2f}">{tw}</rect>')
+    # Faro (37.02° N), colocado um pouco à esquerda do centro
+    fx = cx + R * math.cos(math.radians(37.02)) * math.sin(math.radians(-18))
+    fy = cy - R * math.sin(math.radians(37.02))
+    out.append(f'<circle cx="{n(fx)}" cy="{n(fy)}" r="4" fill="{COPPER}"/>'
+               f'<circle cx="{n(fx)}" cy="{n(fy)}" r="4" stroke="{COPPER}">{anim("r", 2.2, [4, 16])}'
+               f'{anim("stroke-opacity", 2.2, [.9, 0])}</circle>')
+    out.append(f'<line x1="{n(fx + 5)}" y1="{n(fy - 5)}" x2="{n(fx + 40)}" y2="{n(fy - 34)}" stroke="{COPPER}" stroke-opacity=".7"/>')
+    out.append(t(fx + 46, fy - 36, "Faro", 12.5, 700, COPPER))
+    return "".join(out)
+
+
 def about():
     h = 500
-    body = [card(W, h), smith(948, 228, 150)]
-    body.append(t(948, 430, "Faro, Portugal", 13.5, 700, TXT, anchor="middle"))
-    body.append(t(948, 452, "Smith chart · matching a load to 50 Ω", 11.5, 500, MUTED, anchor="middle"))
+    body = [card(W, h), smith(786, 222, 112), globe(1040, 222, 112)]
+    body.append(t(786, 392, "Impedance matching", 13.5, 700, TXT, anchor="middle"))
+    body.append(t(786, 414, "Smith chart · Z<tspan font-size=\"8\" dy=\"2\">L</tspan><tspan dy=\"-2\"> → 50 Ω</tspan>",
+                  11.5, 500, MUTED, anchor="middle"))
+    body.append(t(1040, 392, "Faro, Portugal", 13.5, 700, TXT, anchor="middle"))
+    body.append(t(1040, 414, "37.0194° N · 7.9322° W", 11.5, 500, MUTED, anchor="middle"))
     body.append(t(56, 74, "PROFILE", 11.5, 800, ACC, spacing=3))
     body.append(t(56, 118, "Hardware, firmware and radio,", 27, 700, TXT, spacing=-.4))
     body.append(f'<text x="56" y="154" font-family="{SERIF}" font-style="italic" font-size="29" font-weight="500" '
