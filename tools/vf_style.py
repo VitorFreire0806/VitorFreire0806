@@ -145,7 +145,7 @@ def icon_tile(x: float, y: float, name: str | None, color: str, mono: str = "", 
         out.append(f'<svg x="{n(x + o)}" y="{n(y + o)}" width="{n(s)}" height="{n(s)}" viewBox="0 0 24 24">'
                    f'<path fill="{color}" d="{p}"/></svg>')
     else:
-        fs = 9 if len(mono) <= 2 else 7.2
+        fs = size * .36 if len(mono) <= 2 else size * .28
         out.append(t(x + size / 2, y + size / 2 + fs * .36, esc(mono), fs, 800, color, anchor="middle"))
     return "".join(out)
 

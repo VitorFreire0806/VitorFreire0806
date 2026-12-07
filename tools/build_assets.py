@@ -565,7 +565,7 @@ STACK = [
 
 
 def stack():
-    h = 520
+    h = 560
     cw, gap, pad = 276, 14, 26
     body = [card(W, h)]
     for i, (title, desc, items, used) in enumerate(STACK):
@@ -587,12 +587,9 @@ def stack():
         for j, d in enumerate(desc):
             body.append(t(x + 22, y + 128 + j * 18, esc(d), 12.5, 500, MUTED))
         for j, (icon, col, label, mono) in enumerate(items):
-            yy = y + 172 + j * 36
-            body.append(icon_tile(x + 22, yy, icon, col, mono, 26))
-            body.append(t(x + 60, yy + 18, esc(label), 14, 600, SOFT))
-        body.append(f'<line x1="{x + 22}" y1="{y + ch - 62}" x2="{x + cw - 22}" y2="{y + ch - 62}" stroke="{EDGE}"/>')
-        body.append(t(x + 22, y + ch - 38, "USED AT", 9.5, 800, MUTED, spacing=2))
-        body.append(t(x + 22, y + ch - 18, used, 12.5, 700, ACC_L))
+            yy = y + 172 + j * 52
+            body.append(icon_tile(x + 22, yy, icon, col, mono, 40))
+            body.append(t(x + 76, yy + 26, esc(label), 15.5, 600, SOFT))
         if i < 3:
             ax = x + cw + gap / 2
             body.append(f'<circle cx="{n(ax)}" cy="{y + 102}" r="2.5" fill="{ACC}">{anim("opacity", 2, [1, .2, 1], begin=i * .4)}</circle>')
