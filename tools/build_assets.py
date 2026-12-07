@@ -293,6 +293,31 @@ def button(name, label, glyph, primary=False):
     write(name, doc(w, h, label, "".join(body)))
 
 
+def hint(name, label):
+    """Título pequeno acima dos botões: cursor a clicar + texto + setas a descer."""
+    size, sp = 11.5, 2.6
+    tw = text_w(tr(label), size, sp)
+    w, h = int(tw + 150), 34
+    cx = w / 2
+    x0 = cx - tw / 2
+    body = [t(x0, 21.5, esc(label), size, 800, ACC, spacing=sp)]
+    # cursor (seta de rato) com um anel a pulsar, à esquerda do texto
+    mx, my = x0 - 34, 8
+    body.append(f'<circle cx="{mx + 2}" cy="{my + 2}" r="3" stroke="{ACC_L}">{anim("r", 1.8, [3, 11])}'
+                f'{anim("stroke-opacity", 1.8, [.9, 0])}</circle>'
+                f'<path d="M {mx} {my} L {mx} {my + 15} L {mx + 4} {my + 11.5} L {mx + 7} {my + 17.5} L {mx + 9.5} {my + 16.3} '
+                f'L {mx + 6.6} {my + 10.5} L {mx + 11.5} {my + 10.5} Z" fill="{TXT}" stroke="{BG}" stroke-width="1" '
+                f'stroke-linejoin="round"/>')
+    # setas a descer à direita
+    ax = x0 + tw + 22
+    for i in range(2):
+        body.append(f'<path d="M {ax + i * 14 - 4.5} 13 L {ax + i * 14} 18 L {ax + i * 14 + 4.5} 13" stroke="{ACC}" '
+                    f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+                    f'<animateTransform attributeName="transform" type="translate" values="0 -2;0 3;0 -2" dur="1.6s" '
+                    f'begin="{i * .2}s" repeatCount="indefinite"/>{anim("opacity", 1.6, [.35, 1, .35], begin=i * .2)}</path>')
+    write(name, doc(w, h, label, "".join(body)))
+
+
 def g_grid(x, y, c):
     return "".join(f'<rect x="{x - 7 + i * 8}" y="{y - 7 + j * 8}" width="6" height="6" rx="1.5" stroke="{c}" '
                    f'stroke-width="1.5"/>' for i in range(2) for j in range(2))
@@ -883,6 +908,7 @@ def main():
 
 def build():
     header()
+    hint("hint-links.svg", "CLICK A BUTTON TO NAVIGATE")
     button("btn-work.svg", "View projects", g_grid)
     button("btn-techlab.svg", "Tech Lab", g_globe)
     button("btn-linkedin.svg", "LinkedIn", g_linkedin)

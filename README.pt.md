@@ -4,6 +4,10 @@
 
 <br/><br/>
 
+<img src="assets/v1/pt/hint-links.svg" height="34" alt="Clique nos botões para navegar"/>
+
+<br/>
+
 <a href="#projetos"><img src="assets/v1/pt/btn-work.svg" height="46" alt="Ver projetos"/></a>&nbsp;
 <a href="https://techlab.pt/"><img src="assets/v1/pt/btn-techlab.svg" height="46" alt="Tech Lab Development — techlab.pt"/></a>&nbsp;
 <a href="https://www.linkedin.com/in/vitor-a-freire/"><img src="assets/v1/pt/btn-linkedin.svg" height="46" alt="LinkedIn"/></a>&nbsp;

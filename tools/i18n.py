@@ -20,6 +20,7 @@ _ROWS = [
      "INGENIERO MECATRÓNICO · EMBEBIDOS · RF & IOT"),
     ("Formula 1 fan", "Fã de Fórmula 1", "Aficionado a la F1"),
     # ── botões ──
+    ("CLICK A BUTTON TO NAVIGATE", "CLIQUE NOS BOTÕES PARA NAVEGAR", "HAZ CLIC EN LOS BOTONES PARA NAVEGAR"),
     ("View projects", "Ver projetos", "Ver proyectos"),
     ("Contact", "Contato", "Contacto"),
     # ── secções ──
