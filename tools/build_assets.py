@@ -403,7 +403,7 @@ def smith(cx, cy, R):
     d = "M " + " L ".join(f"{n(a)} {n(b)}" for a, b in pts)
     out.append(f'<path d="{d}" stroke="{COPPER}" stroke-width="2.2" stroke-linecap="round" fill="none" '
                f'stroke-dasharray="520" stroke-dashoffset="520">'
-               f'<animate attributeName="stroke-dashoffset" dur="3s" repeatCount="indefinite" values="520;0;0;520" '
+               f'<animate attributeName="stroke-dashoffset" dur="2s" repeatCount="indefinite" values="520;0;0;520" '
                f'keyTimes="0;.45;.85;1"/></path>')
     lx, ly = pts[0]
     out.append(f'<circle cx="{n(lx)}" cy="{n(ly)}" r="4.5" fill="{COPPER}"/>')
@@ -429,7 +429,7 @@ def globe(cx, cy, R):
         op = .45 if lat == 0 else .2
         out.append(f'<line x1="{n(cx - hw)}" y1="{n(y)}" x2="{n(cx + hw)}" y2="{n(y)}" stroke="{ACC}" stroke-opacity="{op}"/>')
     # rotação completa em D segundos; os meridianos repetem-se a cada 20°, por isso o laço deles dura D·20/360
-    D, F = 24, 72
+    D, F = 12, 72
     steps = 12
     for k in range(9):
         vals = [n(R * abs(math.sin(math.radians(k * 20 + 20 * s / steps)))) for s in range(steps + 1)]
