@@ -192,6 +192,37 @@ def fade(i: int, inner: str) -> str:
     return f'<g class="f" style="animation-delay:{0.12 * i:.2f}s">{inner}</g>'
 
 
+# ───────────────────────── nome em blocos (fonte "ANSI Shadow" da versão anterior) ─────────────────────────
+NAME_ART = [
+    "██╗   ██╗██╗████████╗ ██████╗ ██████╗    ███████╗██████╗ ███████╗██╗██████╗ ███████╗",
+    "██║   ██║██║╚══██╔══╝██╔═══██╗██╔══██╗   ██╔════╝██╔══██╗██╔════╝██║██╔══██╗██╔════╝",
+    "██║   ██║██║   ██║   ██║   ██║██████╔╝   █████╗  ██████╔╝█████╗  ██║██████╔╝█████╗  ",
+    "╚██╗ ██╔╝██║   ██║   ██║   ██║██╔══██╗   ██╔══╝  ██╔══██╗██╔══╝  ██║██╔══██╗██╔══╝  ",
+    " ╚████╔╝ ██║   ██║   ╚██████╔╝██║  ██║   ██║     ██║  ██║███████╗██║██║  ██║███████╗",
+    "  ╚═══╝  ╚═╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝   ╚═╝     ╚═╝  ╚═╝╚══════╝╚═╝╚═╝  ╚═╝╚══════╝",
+]
+# para cada carácter de moldura: segmentos a partir do centro da célula (E, D, C, B)
+_BOX = {"═": "ED", "║": "CB", "╗": "EB", "╔": "DB", "╝": "EC", "╚": "DC"}
+
+
+def name_art(x0, y0, cw, ch, fill=TXT, shadow=ACC):
+    """Desenha o nome em blocos: '█' vira bloco cheio e a moldura vira a sombra em azul."""
+    blocks, lines = [], []
+    for r, row in enumerate(NAME_ART):
+        for c, chv in enumerate(row):
+            x, y = x0 + c * cw, y0 + r * ch
+            if chv == "█":
+                blocks.append(f"M{n(x)} {n(y)}h{n(cw + .3)}v{n(ch + .3)}h{n(-(cw + .3))}z")
+            elif chv in _BOX:
+                mx, my = x + cw / 2, y + ch / 2
+                seg = {"E": (x, my), "D": (x + cw, my), "C": (mx, y), "B": (mx, y + ch)}
+                for k in _BOX[chv]:
+                    ex, ey = seg[k]
+                    lines.append(f"M{n(mx)} {n(my)}L{n(ex)} {n(ey)}")
+    return (f'<path d="{"".join(lines)}" stroke="{shadow}" stroke-width="1.3" stroke-opacity=".85" stroke-linecap="square"/>'
+            f'<path d="{"".join(blocks)}" fill="{fill}"/>')
+
+
 # ───────────────────────── header ─────────────────────────
 def header():
     h = 460
@@ -221,7 +252,7 @@ def header():
         facts.append(t(x, 389, esc(item), 13.5, 600, MUTED))
         x += text_w(item, 13.5) + 22
     text = (fade(0, p)
-            + fade(1, t(62, 170, "Vitor Freire", 72, 800, TXT, spacing=-2.2))
+            + fade(1, name_art(64, 100, 7.0, 12.6))
             + fade(2, t(66, 208, "MECHATRONICS ENGINEER · EMBEDDED SYSTEMS · RF &amp; IOT", 12.5, 800, ACC, spacing=2.6))
             + fade(3, t(64, 272, "From the schematic to the radio link,", 29, 700, TXT, spacing=-.4)
                    + f'<text x="64" y="312" font-family="{SANS}" font-size="29" font-weight="700" fill="{TXT}" '
@@ -764,9 +795,8 @@ def footer():
                 f'stroke-dasharray="1200" stroke-dashoffset="1200"><animate attributeName="stroke-dashoffset" '
                 f'dur="8s" repeatCount="indefinite" values="1200;0;0;-1200" keyTimes="0;.45;.6;1"/></path>')
     body.append("</g>")
-    body.append(f'<text x="{W / 2}" y="98" text-anchor="middle" font-family="{SANS}" font-size="34" font-weight="800" '
-                f'fill="{TXT}" letter-spacing="-.8">Vitor <tspan font-family="{SERIF}" font-style="italic" '
-                f'font-weight="500" fill="{ACC_L}">Freire</tspan></text>')
+    aw = len(NAME_ART[0]) * 5.2
+    body.append(name_art((W - aw) / 2, 46, 5.2, 9.6))
     body.append(t(W / 2, 130, "MECHATRONICS ENGINEER · EMBEDDED · RF &amp; IOT", 11.5, 800, ACC, anchor="middle", spacing=2.6))
     body.append(t(W / 2, 204, "Faro, Portugal", 12, 500, MUTED, anchor="middle"))
     write("footer.svg", doc(W, h, "Vitor Freire — Mechatronics Engineer, embedded systems, RF and IoT. Faro, Portugal.",
