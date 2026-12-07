@@ -5,15 +5,21 @@
 <br/><br/>
 
 <a href="#projects"><img src="assets/v1/btn-work.svg" height="46" alt="View projects"/></a>&nbsp;
-<a href="#stack"><img src="assets/v1/btn-stack.svg" height="46" alt="Tech stack"/></a>&nbsp;
+<a href="https://techlab.pt/"><img src="assets/v1/btn-techlab.svg" height="46" alt="Tech Lab Development — techlab.pt"/></a>&nbsp;
+<a href="https://www.linkedin.com/in/vitor-a-freire/"><img src="assets/v1/btn-linkedin.svg" height="46" alt="LinkedIn"/></a>&nbsp;
 <a href="#contact"><img src="assets/v1/btn-contact.svg" height="46" alt="Contact"/></a>
 
-<sub>🇬🇧 English · <a href="#-português">🇧🇷🇵🇹 Português</a> · <a href="#-español">🇪🇸 Español</a></sub>
+<br/><br/>
+
+<a href="#en"><img src="assets/v1/lang-en.svg" height="34" alt="English"/></a>&nbsp;
+<a href="#pt"><img src="assets/v1/lang-pt.svg" height="34" alt="Português"/></a>&nbsp;
+<a href="#es"><img src="assets/v1/lang-es.svg" height="34" alt="Español"/></a>
 
 </div>
 
 <br/>
 
+<a name="en"></a>
 <img src="assets/v1/sec-01.svg" width="100%" alt="01 — Profile"/>
 
 <img src="assets/v1/about.svg" width="100%" alt="Mechatronics Engineer and MSc student in Electronic Engineering (RF) at the University of Algarve. R&D Engineer at Smartconnect, building IoT for water monitoring and smart cities."/>
@@ -56,6 +62,7 @@
 
 <br/>
 
+<a name="pt"></a>
 <details>
 <summary><h3>🇧🇷🇵🇹 Português</h3></summary>
 
@@ -70,6 +77,7 @@ Experiência: Smartconnect (2026–hoje) · Ciontek / Toshiba Brasil (2025–hoj
 
 </details>
 
+<a name="es"></a>
 <details>
 <summary><h3>🇪🇸 Español</h3></summary>
 

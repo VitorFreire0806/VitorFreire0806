@@ -5,7 +5,7 @@ import math
 import random
 
 from vf_style import (ACC, ACC_D, ACC_L, BG, CARD, CARD2, COPPER, EDGE, EDGE2, GREEN, MONO, MUTED, SANS,
-                      SERIF, SOFT, TXT, anim, card, chip, doc, esc, glow_defs, icon_tile, n, pill, t,
+                      SERIF, SOFT, TXT, anim, card, chip, doc, esc, glow_defs, icon_path, icon_tile, n, pill, t,
                       text_w, write)
 
 W = 1200
@@ -304,6 +304,57 @@ def g_mail(x, y, c):
     return (f'<rect x="{x - 8}" y="{y - 6}" width="16" height="12" rx="2.5" stroke="{c}" stroke-width="1.5"/>'
             f'<path d="M {x - 7} {y - 4.5} L {x} {y + 1} L {x + 7} {y - 4.5}" stroke="{c}" stroke-width="1.5" '
             f'stroke-linejoin="round"/>')
+
+
+def g_globe(x, y, c):
+    return (f'<circle cx="{x}" cy="{y}" r="7.5" stroke="{c}" stroke-width="1.5"/>'
+            f'<path d="M {x - 7.5} {y} H {x + 7.5} M {x} {y - 7.5} C {x + 3} {y - 4.5} {x + 3} {y + 4.5} {x} {y + 7.5} '
+            f'M {x} {y - 7.5} C {x - 3} {y - 4.5} {x - 3} {y + 4.5} {x} {y + 7.5}" stroke="{c}" stroke-width="1.5"/>')
+
+
+def g_linkedin(x, y, c):
+    p = icon_path("linkedin")
+    return (f'<svg x="{x - 8}" y="{y - 8}" width="16" height="16" viewBox="0 0 24 24">'
+            f'<path fill="{c}" d="{p}"/></svg>')
+
+
+# ───────────────────────── botões de idioma (com bandeiras) ─────────────────────────
+def flag(code, x, y, w=22, h=15, uid=""):
+    cid = f"fl{code}{uid}"
+    o = [f'<clipPath id="{cid}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3"/></clipPath><g clip-path="url(#{cid})">']
+    if code == "gb":
+        o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#012169"/>'
+                 f'<path d="M{x} {y}L{x + w} {y + h}M{x + w} {y}L{x} {y + h}" stroke="#FFF" stroke-width="3"/>'
+                 f'<path d="M{x} {y}L{x + w} {y + h}M{x + w} {y}L{x} {y + h}" stroke="#C8102E" stroke-width="1.2"/>'
+                 f'<path d="M{x + w / 2} {y}V{y + h}M{x} {y + h / 2}H{x + w}" stroke="#FFF" stroke-width="5"/>'
+                 f'<path d="M{x + w / 2} {y}V{y + h}M{x} {y + h / 2}H{x + w}" stroke="#C8102E" stroke-width="2.6"/>')
+    elif code == "br":
+        o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#009C3B"/>'
+                 f'<path d="M{x + w / 2} {y + 1.8}L{x + w - 2.2} {y + h / 2}L{x + w / 2} {y + h - 1.8}L{x + 2.2} {y + h / 2}Z" fill="#FFDF00"/>'
+                 f'<circle cx="{x + w / 2}" cy="{y + h / 2}" r="3.5" fill="#002776"/>')
+    elif code == "pt":
+        o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#DA291C"/>'
+                 f'<rect x="{x}" y="{y}" width="{w * .4}" height="{h}" fill="#046A38"/>'
+                 f'<circle cx="{x + w * .4}" cy="{y + h / 2}" r="3.4" fill="#FFE900" stroke="#DA291C" stroke-width=".6"/>')
+    elif code == "es":
+        o.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#AA151B"/>'
+                 f'<rect x="{x}" y="{y + h / 4}" width="{w}" height="{h / 2}" fill="#F1BF00"/>')
+    o.append(f'</g><rect x="{x + .25}" y="{y + .25}" width="{w - .5}" height="{h - .5}" rx="3" stroke="#FFF" stroke-opacity=".18" stroke-width=".5"/>')
+    return "".join(o)
+
+
+def lang_button(name, label, codes, active=False):
+    size, h = 13.5, 40
+    fw = len(codes) * 22 + (len(codes) - 1) * 4
+    w = int(18 + fw + 10 + text_w(label, size) + 20)
+    body = [f'<rect x=".75" y=".75" width="{w - 1.5}" height="{h - 1.5}" rx="{h / 2 - 1}" '
+            f'fill="{CARD2 if active else CARD}" stroke="{ACC if active else EDGE2}" stroke-width="1.5"/>']
+    x = 18
+    for c in codes:
+        body.append(flag(c, x, (h - 15) / 2, uid=name[:2]))
+        x += 26
+    body.append(t(x + 6, h / 2 + size * .36, esc(label), size, 700, TXT if active else SOFT))
+    write(name, doc(w, h, label, "".join(body)))
 
 
 # ───────────────────────── cabeçalhos de secção ─────────────────────────
@@ -807,8 +858,12 @@ def main():
     print("A gerar assets…")
     header()
     button("btn-work.svg", "View projects", g_grid)
-    button("btn-stack.svg", "Tech stack", g_layers)
+    button("btn-techlab.svg", "Tech Lab", g_globe)
+    button("btn-linkedin.svg", "LinkedIn", g_linkedin)
     button("btn-contact.svg", "Contact", g_mail, primary=True)
+    lang_button("lang-en.svg", "English", ["gb"], active=True)
+    lang_button("lang-pt.svg", "Português", ["br", "pt"])
+    lang_button("lang-es.svg", "Español", ["es"])
     for i, (k, ttl) in enumerate([("Who I am", "Profile"), ("Where I've worked", "Experience"),
                                   ("What I build", "Projects"), ("Tools and layers", "Tech stack"),
                                   ("Let's talk", "Contact")], 1):
