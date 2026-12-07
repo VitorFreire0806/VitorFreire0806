@@ -21,7 +21,7 @@
 
 <img src="assets/v1/pt/sec-01.svg" width="100%" alt="01 — Perfil"/>
 
-<img src="assets/v1/pt/about.svg" width="100%" alt="Engenheiro Mecatrônico e mestrando em Engenharia Eletrônica (RF) na Universidade do Algarve. Engenheiro de P&amp;D na Smartconnect, criando IoT para monitoramento de água e cidades inteligentes."/>
+<img src="assets/v1/pt/about.svg" width="100%" alt="Engenheiro Mecatrônico e mestrando em Engenharia Eletrônica (RF) na Universidade do Algarve. Engenheiro de P&amp;D na Smartconnect, criando IoT para monitoramento de água e cidades inteligentes. Fã de Fórmula 1."/>
 
 <br/>
 

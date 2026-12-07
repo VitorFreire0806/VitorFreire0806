@@ -21,7 +21,7 @@
 
 <img src="assets/v1/es/sec-01.svg" width="100%" alt="01 — Perfil"/>
 
-<img src="assets/v1/es/about.svg" width="100%" alt="Ingeniero Mecatrónico y estudiante de máster en Ingeniería Electrónica (RF) en la Universidad del Algarve. Ingeniero de I+D en Smartconnect, con IoT para monitorización de agua y ciudades inteligentes."/>
+<img src="assets/v1/es/about.svg" width="100%" alt="Ingeniero Mecatrónico y estudiante de máster en Ingeniería Electrónica (RF) en la Universidad del Algarve. Ingeniero de I+D en Smartconnect, con IoT para monitorización de agua y ciudades inteligentes. Aficionado a la Fórmula 1."/>
 
 <br/>
 

@@ -18,6 +18,7 @@ _ROWS = [
      "Vitor Freire — Ingeniero Mecatrónico, sistemas embebidos, RF e IoT. Faro, Portugal."),
     ("MECHATRONICS ENGINEER · EMBEDDED · RF & IOT", "ENGENHEIRO MECATRÔNICO · EMBARCADOS · RF & IOT",
      "INGENIERO MECATRÓNICO · EMBEBIDOS · RF & IOT"),
+    ("Formula 1 fan", "Fã de Fórmula 1", "Aficionado a la F1"),
     # ── botões ──
     ("View projects", "Ver projetos", "Ver proyectos"),
     ("Contact", "Contato", "Contacto"),
@@ -214,3 +215,8 @@ TR = {en: {"pt": pt, "es": es} for en, pt, es in _ROWS}
 
 # título em duas partes (a segunda em itálico) do cartão de telemetria
 WATER_TITLE = {"en": ("Water", "Telemetry"), "pt": ("Telemetria", "hídrica"), "es": ("Telemetría", "hídrica")}
+
+# linha sobre Fórmula 1 no cartão do perfil: (antes, destaque, depois)
+F1_LINE = {"en": ("Off the clock:", "Formula 1", ", where engineering, data and speed meet."),
+           "pt": ("Fora do trabalho:", "Fórmula 1", ", onde engenharia, dados e velocidade se encontram."),
+           "es": ("Fuera del trabajo:", "Fórmula 1", ", donde se unen ingeniería, datos y velocidad.")}

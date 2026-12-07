@@ -8,7 +8,7 @@ from vf_style import (ACC, ACC_D, ACC_L, BG, CARD, CARD2, COPPER, EDGE, EDGE2, G
                       SERIF, SOFT, TXT, anim, card, chip, doc, esc, glow_defs, icon_path, icon_tile, n, pill, t,
                       text_w, tr, write)
 import vf_style
-from i18n import WATER_TITLE
+from i18n import F1_LINE, WATER_TITLE
 
 W = 1200
 
@@ -247,9 +247,11 @@ def header():
     p, _ = pill(64, 62, "R&D ENGINEER · FARO, PORTUGAL", GREEN, 11, pulse=True)
     facts = []
     x = 64
-    for i, item in enumerate(["Faro, Portugal", "MSc Electronic Eng. (RF) · UAlg", "Hardware · Firmware · RF"]):
+    for i, item in enumerate(["Faro, Portugal", "MSc Electronic Eng. (RF) · UAlg", "Hardware · Firmware · RF",
+                              "Formula 1 fan"]):
         if i:
-            facts.append(f'<rect x="{n(x)}" y="381" width="6" height="6" fill="{ACC}" transform="rotate(45 {n(x + 3)} 384)"/>')
+            dc = "#E10600" if i == 3 else ACC  # vermelho F1 no último item
+            facts.append(f'<rect x="{n(x)}" y="381" width="6" height="6" fill="{dc}" transform="rotate(45 {n(x + 3)} 384)"/>')
             x += 18
         facts.append(t(x, 389, esc(item), 13.5, 600, MUTED))
         x += text_w(tr(item), 13.5) + 22
@@ -260,7 +262,7 @@ def header():
                    + f'<text x="64" y="312" font-family="{SANS}" font-size="29" font-weight="700" fill="{TXT}" '
                      f'letter-spacing="-.4">{esc(tr("I build hardware that"))} <tspan font-family="{SERIF}" font-style="italic" '
                      f'font-weight="500" font-size="34" fill="url(#shine)">{esc(tr("talks."))}</tspan></text>')
-            + fade(4, f'<line x1="64" y1="352" x2="560" y2="352" stroke="{EDGE2}"/>' + "".join(facts)))
+            + fade(4, f'<line x1="64" y1="352" x2="690" y2="352" stroke="{EDGE2}"/>' + "".join(facts)))
     body = (defs + card(W, h, 24, BG, EDGE)
             + '<g clip-path="url(#hc)">'
             + f'<circle cx="{cx}" cy="{cy}" r="340" fill="url(#glow)"/>'
@@ -490,6 +492,9 @@ def about():
             "IoT for water monitoring and smart cities."]
     for i, ln in enumerate(para):
         body.append(t(56, 198 + i * 24, esc(ln), 15, 500, SOFT))
+    a, b, c = F1_LINE[vf_style.LANG]
+    body.append(f'<rect x="56" y="{327 - 9}" width="7" height="7" fill="#E10600" transform="rotate(45 59.5 {327 - 5.5})"/>'
+                + t(72, 327, f'{esc(a)} <tspan fill="{TXT}" font-weight="700">{esc(b)}</tspan>{esc(c)}', 13.5, 500, MUTED))
     cols = [("01", "Hardware &amp; PCB", ["Schematics and layout", "in Altium and KiCad."]),
             ("02", "Firmware", ["C/C++, Zephyr RTOS and", "LVGL on MCUs."]),
             ("03", "RF &amp; IoT", ["LoRa, NB-IoT, MQTT", "and OTA in the field."])]

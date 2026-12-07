@@ -21,7 +21,7 @@
 
 <img src="assets/v1/sec-01.svg" width="100%" alt="01 — Profile"/>
 
-<img src="assets/v1/about.svg" width="100%" alt="Mechatronics Engineer and MSc student in Electronic Engineering (RF) at the University of Algarve. R&amp;D Engineer at Smartconnect, building IoT for water monitoring and smart cities."/>
+<img src="assets/v1/about.svg" width="100%" alt="Mechatronics Engineer and MSc student in Electronic Engineering (RF) at the University of Algarve. R&amp;D Engineer at Smartconnect, building IoT for water monitoring and smart cities. Formula 1 fan."/>
 
 <br/>
 
