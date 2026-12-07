@@ -32,7 +32,7 @@
 <p><img src="assets/v1/proj-water.svg" width="100%" alt="Water Telemetry — IoT for water monitoring, smart irrigation and smart cities at Smartconnect."/></p>
 <p><img src="assets/v1/proj-sat.svg" width="100%" alt="Nanosatellite — CubeSat research at the University of Algarve."/></p>
 <p><img src="assets/v1/proj-telecom.svg" width="100%" alt="Telecommunications — LoRa/LoRaWAN, NB-IoT, RF 433/868/915 MHz, RS-485 Modbus RTU, CAN, BLE, Wi-Fi."/></p>
-<p><a href="https://www.linkedin.com/in/vitor-a-freire/recent-activity/all/"><img src="assets/v1/proj-topologies.svg" width="100%" alt="Classic Topologies — LinkedIn series on ten classic analog circuits. Open on LinkedIn."/></a></p>
+<p><img src="assets/v1/proj-circuits.svg" width="100%" alt="Analog and digital circuits — circuit development: amplifiers, filters, power stages, MCUs and digital logic."/></p>
 <p><img src="assets/v1/proj-grid.svg" width="100%" alt="More projects: automotive, fire alarm, lighting, white goods, CAD and 3D printing, IoT devices."/></p>
 
 > Most of my projects are private. Get in touch if you want to know more.

@@ -666,11 +666,12 @@ def main():
             ["LoRa / LoRaWAN", "NB-IoT", "433 / 868 / 915 MHz", "RS-485 · Modbus RTU", "CAN", "BLE · Wi-Fi"],
             "ACROSS PROJECTS", ACC, [("BUSES", "UART · SPI · I²C"), ("BANDS", "Sub-GHz · 2.4 GHz")],
             "Telecommunications — LoRa/LoRaWAN, NB-IoT, RF 433/868/915 MHz, RS-485 Modbus RTU, CAN, BLE, Wi-Fi.")
-    compact("proj-topologies.svg", "opamp", "CONTENT · LINKEDIN SERIES", "Classic Topologies",
-            ["Ten analog circuits explained, one per episode:", "H-bridge, current mirror, Sallen-Key, Colpitts…"],
-            ["Analog design", "Op-amps", "Power", "PT · EN"], "ONGOING", GREEN,
-            [("FORMAT", "Carousel + equations"), ("WHERE", "LinkedIn")],
-            "Classic Topologies — LinkedIn series explaining ten classic analog circuits. Open on LinkedIn.")
+    compact("proj-circuits.svg", "opamp", "HARDWARE DESIGN", "Analog & Digital Circuits",
+            ["Circuit development from signal to logic: amplifiers,", "filters, power stages, MCUs and digital logic."],
+            ["Analog electronics", "Op-amps & filters", "Power stages", "Digital logic", "VHDL"],
+            "CORE SKILL", GREEN,
+            [("FOCUS", "Analog · Digital · Mixed-signal"), ("TOOLS", "Altium · KiCad")],
+            "Analog and digital circuits — circuit development: amplifiers, filters, power stages, MCUs and digital logic.")
     grid()
     stack()
     contact("contact-linkedin.svg", "LET'S CONNECT", "LinkedIn", "linkedin.com/in/vitor-a-freire",
