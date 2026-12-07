@@ -11,24 +11,23 @@
 
 <br/><br/>
 
-<a href="#en"><img src="assets/v1/lang-en.svg" height="34" alt="English"/></a>&nbsp;
-<a href="#pt"><img src="assets/v1/lang-pt.svg" height="34" alt="Português"/></a>&nbsp;
-<a href="#es"><img src="assets/v1/lang-es.svg" height="34" alt="Español"/></a>
+<a href="https://github.com/VitorFreire0806"><img src="assets/v1/lang-en.svg" height="34" alt="English"/></a>&nbsp;
+<a href="https://github.com/VitorFreire0806/VitorFreire0806/blob/main/README.pt.md"><img src="assets/v1/lang-pt.svg" height="34" alt="Português"/></a>&nbsp;
+<a href="https://github.com/VitorFreire0806/VitorFreire0806/blob/main/README.es.md"><img src="assets/v1/lang-es.svg" height="34" alt="Español"/></a>
 
 </div>
 
 <br/>
 
-<a name="en"></a>
 <img src="assets/v1/sec-01.svg" width="100%" alt="01 — Profile"/>
 
-<img src="assets/v1/about.svg" width="100%" alt="Mechatronics Engineer and MSc student in Electronic Engineering (RF) at the University of Algarve. R&D Engineer at Smartconnect, building IoT for water monitoring and smart cities."/>
+<img src="assets/v1/about.svg" width="100%" alt="Mechatronics Engineer and MSc student in Electronic Engineering (RF) at the University of Algarve. R&amp;D Engineer at Smartconnect, building IoT for water monitoring and smart cities."/>
 
 <br/>
 
 <img src="assets/v1/sec-02.svg" width="100%" alt="02 — Experience"/>
 
-<img src="assets/v1/experience.svg" width="100%" alt="Experience: R&D Engineer at Smartconnect (2026–now); Field Applications Engineer at Ciontek / Toshiba Brazil (2025–now); R&D Engineer at Tech Lab Development (2023–2026); R&D Researcher & Developer at Verin (2022–2024); Soldier and CAD designer, Brazilian Army 3rd Area Telematics Center (2019–2020); Mechatronics Developer at Tecnohold (2018–2022)."/>
+<img src="assets/v1/experience.svg" width="100%" alt="Experience: R&amp;D Engineer at Smartconnect (2026–now); Field Applications Engineer at Ciontek / Toshiba Brazil (2025–now); R&amp;D Engineer at Tech Lab Development (2023–2026); R&amp;D Researcher &amp; Developer at Verin (2022–2024); Soldier and CAD designer, Brazilian Army 3rd Area Telematics Center (2019–2020); Mechatronics Developer at Tecnohold (2018–2022)."/>
 
 <br/>
 
@@ -45,10 +44,9 @@
 
 <br/>
 
-<a name="stack"></a>
 <img src="assets/v1/sec-04.svg" width="100%" alt="04 — Tech stack"/>
 
-<img src="assets/v1/stack.svg" width="100%" alt="Tech stack — Firmware: C, C++, Python, Zephyr RTOS, LVGL, VHDL. Silicon: Toshiba MCU, STM32, ESP32, WCH MCU, Linux, Git. Hardware & CAD: Altium Designer, KiCad, SolidWorks, Fusion 360, AutoCAD, 3D printing. Connectivity: LoRa/LoRaWAN, NB-IoT, MQTT, RS-485/Modbus, CAN, BLE/Wi-Fi."/>
+<img src="assets/v1/stack.svg" width="100%" alt="Tech stack — Firmware: C, C++, Python, Zephyr RTOS, LVGL, VHDL. Silicon: Toshiba MCU, STM32, ESP32, WCH MCU, Linux, Git. Hardware &amp; CAD: Altium Designer, KiCad, SolidWorks, Fusion 360, AutoCAD, 3D printing. Connectivity: LoRa/LoRaWAN, NB-IoT, MQTT, RS-485/Modbus, CAN, BLE/Wi-Fi."/>
 
 <br/>
 
@@ -62,36 +60,6 @@
 
 <br/>
 
-<a name="pt"></a>
-<details>
-<summary><h3>🇧🇷🇵🇹 Português</h3></summary>
-
-Sou **Engenheiro Mecatrônico** e **mestrando em Engenharia Eletrónica (RF)** na **Universidade do Algarve**. Meu trabalho fica onde hardware, firmware e comunicações se encontram: do esquemático e da PCB ao código, ao enlace de rádio e ao teste em campo.
-
-- 💧 **IoT para água e cidades inteligentes.** Engenheiro de P&D na **Smartconnect**: telemetria, sensoriamento e supervisão remota para gestão de água e irrigação inteligente.
-- 🛰️ **Nanossatélites.** Pesquisa de mestrado na UAlg sobre o desenvolvimento de nanossatélites e os enlaces de RF.
-- 📡 **Conectividade.** LoRa, NB-IoT, MQTT e firmware OTA.
-- 🔧 **Firmware embarcado.** C/C++, Zephyr RTOS e LVGL em microcontroladores Toshiba, ST e WCH.
-
-Experiência: Smartconnect (2026–hoje) · Ciontek / Toshiba Brasil (2025–hoje) · Tech Lab Development (2023–2026) · Verin (2022–2024) · Exército Brasileiro, 3º Centro de Telemática de Área (2019–2020) · Tecnohold (2018–2022).
-
-</details>
-
-<a name="es"></a>
-<details>
-<summary><h3>🇪🇸 Español</h3></summary>
-
-Soy **Ingeniero Mecatrónico** y **estudiante de máster en Ingeniería Electrónica (RF)** en la **Universidad del Algarve**. Trabajo donde se encuentran el hardware, el firmware y las comunicaciones: del esquemático y la PCB al código, al enlace de radio y a las pruebas en campo.
-
-- 💧 **IoT para agua y ciudades inteligentes.** Ingeniero de I+D en **Smartconnect**: telemetría, sensórica y supervisión remota para la gestión del agua y el riego inteligente.
-- 🛰️ **Nanosatélites.** Investigación de máster en la UAlg sobre el desarrollo de nanosatélites y los enlaces de RF.
-- 📡 **Conectividad.** LoRa, NB-IoT, MQTT y firmware OTA.
-- 🔧 **Firmware embebido.** C/C++, Zephyr RTOS y LVGL en microcontroladores Toshiba, ST y WCH.
-
-</details>
-
-<br/>
-
 <img src="assets/v1/footer.svg" width="100%" alt="Vitor Freire — Mechatronics Engineer, embedded systems, RF and IoT. Faro, Portugal."/>
 
-<!-- Visual: tools/build_assets.py gera assets/v1 · fontes Manrope e Fraunces (OFL) · ícones Simple Icons (CC0) -->
+<!-- Visual: tools/build_assets.py gera assets/v1 (en), assets/v1/pt e assets/v1/es · fontes Manrope e Fraunces (OFL) · ícones Simple Icons (CC0) -->

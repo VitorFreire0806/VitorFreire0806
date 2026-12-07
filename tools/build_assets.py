@@ -6,7 +6,9 @@ import random
 
 from vf_style import (ACC, ACC_D, ACC_L, BG, CARD, CARD2, COPPER, EDGE, EDGE2, GREEN, MONO, MUTED, SANS,
                       SERIF, SOFT, TXT, anim, card, chip, doc, esc, glow_defs, icon_path, icon_tile, n, pill, t,
-                      text_w, write)
+                      text_w, tr, write)
+import vf_style
+from i18n import WATER_TITLE
 
 W = 1200
 
@@ -250,14 +252,14 @@ def header():
             facts.append(f'<rect x="{n(x)}" y="381" width="6" height="6" fill="{ACC}" transform="rotate(45 {n(x + 3)} 384)"/>')
             x += 18
         facts.append(t(x, 389, esc(item), 13.5, 600, MUTED))
-        x += text_w(item, 13.5) + 22
+        x += text_w(tr(item), 13.5) + 22
     text = (fade(0, p)
             + fade(1, name_art(64, 100, 7.0, 12.6))
             + fade(2, t(66, 208, "MECHATRONICS ENGINEER · EMBEDDED SYSTEMS · RF &amp; IOT", 12.5, 800, ACC, spacing=2.6))
             + fade(3, t(64, 272, "From the schematic to the radio link,", 29, 700, TXT, spacing=-.4)
                    + f'<text x="64" y="312" font-family="{SANS}" font-size="29" font-weight="700" fill="{TXT}" '
-                     f'letter-spacing="-.4">I build hardware that <tspan font-family="{SERIF}" font-style="italic" '
-                     f'font-weight="500" font-size="34" fill="url(#shine)">talks.</tspan></text>')
+                     f'letter-spacing="-.4">{esc(tr("I build hardware that"))} <tspan font-family="{SERIF}" font-style="italic" '
+                     f'font-weight="500" font-size="34" fill="url(#shine)">{esc(tr("talks."))}</tspan></text>')
             + fade(4, f'<line x1="64" y1="352" x2="560" y2="352" stroke="{EDGE2}"/>' + "".join(facts)))
     body = (defs + card(W, h, 24, BG, EDGE)
             + '<g clip-path="url(#hc)">'
@@ -273,7 +275,7 @@ def header():
 # ───────────────────────── botões ─────────────────────────
 def button(name, label, glyph, primary=False):
     size = 14
-    w = int(text_w(label, size) + 104)
+    w = int(text_w(tr(label), size) + 104)
     h = 52
     fill, stroke, col = (ACC, ACC, BG) if primary else (CARD, EDGE2, TXT)
     body = [f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="{(h - 1) / 2}" fill="{fill}" stroke="{stroke}"/>']
@@ -363,13 +365,13 @@ def section(i, kicker, title):
     body = [f'<defs>{glow_defs()}</defs>',
             t(2, 34, f"{i:02d}", 12, 800, ACC, spacing=2),
             f'<line x1="28" y1="30" x2="46" y2="30" stroke="{EDGE2}"/>',
-            t(56, 34, esc(kicker.upper()), 11.5, 700, MUTED, spacing=3),
+            t(56, 34, esc(tr(kicker).upper()), 11.5, 700, MUTED, spacing=3),
             t(0, 80, esc(title), 30, 700, TXT, spacing=-.5)]
-    x0 = text_w(title, 30) + 28
+    x0 = text_w(tr(title), 30) + 28
     body.append(f'<line x1="{n(x0)}" y1="70" x2="{W}" y2="70" stroke="{EDGE}"/>')
     body.append(f'<rect x="{n(x0 + 140)}" y="69" width="220" height="2" fill="url(#gH)">'
                 f'<animate attributeName="x" dur="7s" repeatCount="indefinite" values="{n(x0)};{W - 220};{n(x0)}"/></rect>')
-    write(f"sec-{i:02d}.svg", doc(W, h, f"{i:02d} — {title}", "".join(body)))
+    write(f"sec-{i:02d}.svg", doc(W, h, f"{i:02d} — {tr(title)}", "".join(body)))
 
 
 # ───────────────────────── perfil ─────────────────────────
@@ -473,14 +475,14 @@ def about():
     h = 500
     body = [card(W, h), smith(786, 222, 112), globe(1040, 222, 112)]
     body.append(t(786, 392, "Impedance matching", 13.5, 700, TXT, anchor="middle"))
-    body.append(t(786, 414, "Smith chart · Z<tspan font-size=\"8\" dy=\"2\">L</tspan><tspan dy=\"-2\"> → 50 Ω</tspan>",
+    body.append(t(786, 414, esc(tr("Smith chart")) + " · Z<tspan font-size=\"8\" dy=\"2\">L</tspan><tspan dy=\"-2\"> → 50 Ω</tspan>",
                   11.5, 500, MUTED, anchor="middle"))
     body.append(t(1040, 392, "Faro, Portugal", 13.5, 700, TXT, anchor="middle"))
     body.append(t(1040, 414, "37.0194° N · 7.9322° W", 11.5, 500, MUTED, anchor="middle"))
     body.append(t(56, 74, "PROFILE", 11.5, 800, ACC, spacing=3))
     body.append(t(56, 118, "Hardware, firmware and radio,", 27, 700, TXT, spacing=-.4))
     body.append(f'<text x="56" y="154" font-family="{SERIF}" font-style="italic" font-size="29" font-weight="500" '
-                f'fill="{ACC_L}">end to end.</text>')
+                f'fill="{ACC_L}">{esc(tr("end to end."))}</text>')
     para = ["Mechatronics Engineer and MSc student in Electronic Engineering (RF)",
             "at the University of Algarve. I work where hardware, firmware and",
             "communications meet: schematic and PCB, the code, the radio link and",
@@ -497,7 +499,7 @@ def about():
         body.append(f'<line x1="{x + 30}" y1="349" x2="{x + 170}" y2="349" stroke="{EDGE2}"/>')
         body.append(f'<text x="{x}" y="384" font-family="{SERIF}" font-style="italic" font-size="20" fill="{ACC}">{num}'
                     f'<tspan font-family="{SANS}" font-style="normal" font-size="15" font-weight="700" fill="{TXT}" dx="8">'
-                    f'{title}</tspan></text>')
+                    f'{esc(tr(title.replace("&amp;", "&")))}</tspan></text>')
         for j, d in enumerate(desc):
             body.append(t(x, 410 + j * 19, esc(d), 12.5, 500, MUTED))
     write("about.svg", doc(W, h, "Profile — Mechatronics Engineer and MSc student in Electronic Engineering (RF), "
@@ -544,7 +546,7 @@ def experience():
         body.append(t(268, y + 63, esc(desc), 13, 500, MUTED))
         x = W - 48
         for tag in reversed(tags):
-            w = text_w(tag, 11.5, .2) + 24
+            w = text_w(tr(tag), 11.5, .2) + 24
             x -= w
             c, _ = chip(x, y + 6, tag)
             body.append(c)
@@ -552,7 +554,7 @@ def experience():
         if i < len(EXPERIENCE) - 1:
             body.append(f'<line x1="268" y1="{y + row - 8}" x2="{W - 48}" y2="{y + row - 8}" stroke="{EDGE}" '
                         f'stroke-dasharray="2 5"/>')
-    alt = "Experience — " + "; ".join(f"{p}: {r} at {o}" for p, r, o, *_ in EXPERIENCE)
+    alt = tr("Experience — ") + "; ".join(f"{tr(p)}: {tr(r)}{tr(' at ')}{tr(o)}" for p, r, o, *_ in EXPERIENCE)
     write("experience.svg", doc(W, h, alt.replace("&amp;", "&"), "".join(body)))
 
 
@@ -632,8 +634,8 @@ def feat_iot():
     p, _ = pill(56, 52, "NOW · R&D AT SMARTCONNECT", GREEN, 11, pulse=True)
     body.append(p)
     body.append(f'<text x="54" y="138" font-family="{SANS}" font-size="50" font-weight="800" fill="{TXT}" '
-                f'letter-spacing="-1.2">Water <tspan font-family="{SERIF}" font-style="italic" font-weight="500" '
-                f'fill="{ACC_L}">Telemetry</tspan></text>')
+                f'letter-spacing="-1.2">{WATER_TITLE[vf_style.LANG][0]} <tspan font-family="{SERIF}" font-style="italic" '
+                f'font-weight="500" fill="{ACC_L}">{WATER_TITLE[vf_style.LANG][1]}</tspan></text>')
     for i, ln in enumerate(["IoT for water monitoring, smart irrigation and smart",
                             "cities: sensing, telemetry and remote supervision of",
                             "water networks, from the field node to the dashboard."]):
@@ -651,7 +653,7 @@ def feat_iot():
     for k, v in meta:
         body.append(t(x, 420, k, 10, 800, MUTED, spacing=2))
         body.append(t(x, 443, v, 13.5, 700, TXT))
-        x += text_w(v.replace("&amp;", "&"), 13.5) + 40
+        x += text_w(tr(v.replace("&amp;", "&")), 13.5) + 40
     write("proj-water.svg", doc(W, h, "Water Telemetry — IoT for water monitoring, smart irrigation and smart cities "
                                       "at Smartconnect. LoRa, NB-IoT, MQTT, OTA.", "".join(body), serif=True))
 
@@ -697,14 +699,14 @@ def compact(name, art, kicker, title, desc, chips, status, status_col, meta, alt
         body.append(t(x0, 138 + i * 22, esc(ln), 14.5, 500, SOFT))
     x, y = x0, 196
     for c in chips:
-        cw = text_w(c, 11.5, .2) + 24
+        cw = text_w(tr(c), 11.5, .2) + 24
         if x + cw > 860:
             x, y = x0, y + 32
         s, _ = chip(x, y, c)
         body.append(s)
         x += cw + 8
     body.append(f'<line x1="890" y1="40" x2="890" y2="{h - 40}" stroke="{EDGE}"/>')
-    sw = text_w(status, 10.5, 1.3) + 40
+    sw = text_w(tr(status), 10.5, 1.3) + 40
     p, _ = pill(W - 44 - sw, 40, status, status_col, 10.5, h=26)
     body.append(p)
     y = 112
@@ -764,7 +766,7 @@ def grid():
             body.append(t(x + 24, y + 104 + j * 20, esc(d), 13.5, 500, MUTED))
         body.append(f'<line x1="{x + 24}" y1="{y + 148}" x2="{x + tw - 24}" y2="{y + 148}" stroke="{EDGE}"/>')
         body.append(t(x + 24, y + 172, esc(stack), 12, 700, ACC_L))
-    alt = "More projects — " + "; ".join(f"{g[1]}: {g[3]}" for g in GRID)
+    alt = tr("More projects — ") + "; ".join(f"{tr(g[1].replace('&amp;', '&'))}: {g[3]}" for g in GRID)
     write("proj-grid.svg", doc(W, h, alt.replace("&amp;", "&"), "".join(body)))
 
 
@@ -821,8 +823,8 @@ def stack():
         if i < 3:
             ax = x + cw + gap / 2
             body.append(f'<circle cx="{n(ax)}" cy="{y + 102}" r="2.5" fill="{ACC}">{anim("opacity", 2, [1, .2, 1], begin=i * .4)}</circle>')
-    alt = "Tech stack in four layers — " + " ".join(
-        f"{s[0]}: {', '.join(it[2] for it in s[2])}." for s in STACK)
+    alt = tr("Tech stack in four layers — ") + " ".join(
+        f"{tr(s[0].replace('&amp;', '&'))}: {', '.join(tr(it[2]) for it in s[2])}." for s in STACK)
     write("stack.svg", doc(W, h, alt.replace("&amp;", "&"), "".join(body), serif=True))
 
 
@@ -868,15 +870,21 @@ def footer():
 
 
 def main():
-    print("A gerar assets…")
+    for lang in ("en", "pt", "es"):
+        vf_style.LANG = lang
+        print(f"A gerar assets ({lang})…")
+        build()
+
+
+def build():
     header()
     button("btn-work.svg", "View projects", g_grid)
     button("btn-techlab.svg", "Tech Lab", g_globe)
     button("btn-linkedin.svg", "LinkedIn", g_linkedin)
     button("btn-contact.svg", "Contact", g_mail, primary=True)
-    lang_button("lang-en.svg", "English", ["gb"], active=True)
-    lang_button("lang-pt.svg", "Português", ["br", "pt"])
-    lang_button("lang-es.svg", "Español", ["es"])
+    lang_button("lang-en.svg", "English", ["gb"], active=vf_style.LANG == "en")
+    lang_button("lang-pt.svg", "Português", ["br", "pt"], active=vf_style.LANG == "pt")
+    lang_button("lang-es.svg", "Español", ["es"], active=vf_style.LANG == "es")
     for i, (k, ttl) in enumerate([("Who I am", "Profile"), ("Where I've worked", "Experience"),
                                   ("What I build", "Projects"), ("Tools and layers", "Tech stack"),
                                   ("Let's talk", "Contact")], 1):

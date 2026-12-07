@@ -18,6 +18,30 @@ FONTS = Path(__file__).resolve().parent / "fonts"
 ICONS = Path(__file__).resolve().parent / "icons"
 VERSION = "v1"
 
+# ── idioma ── (os textos estão escritos em inglês; i18n.py tem as traduções)
+LANG = "en"
+try:
+    from i18n import TR
+except ImportError:  # pragma: no cover
+    TR = {}
+
+
+def tr(s: str) -> str:
+    """Traduz um texto (sem escapes) para o idioma atual; sem tradução, devolve o original."""
+    if LANG == "en":
+        return s
+    v = TR.get(s)
+    return v[LANG] if v else s
+
+
+def _tr_xml(s: str) -> str:
+    """Igual a tr(), mas para texto que já vem escapado para XML (ignora marcação)."""
+    if LANG == "en" or "<" in s:
+        return s
+    raw = s.replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", '"')
+    out = tr(raw)
+    return s if out == raw else esc(out)
+
 # ── paleta ──
 BG = "#06090C"
 CARD = "#0B1116"
@@ -69,6 +93,7 @@ def text_w(s: str, size: float, spacing: float = 0.0, factor: float = 0.56) -> f
 
 
 def doc(w: int, h: int, title: str, body: str, style: str = "", serif: bool = False) -> str:
+    title = tr(title)
     css = font_css(serif) + style
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
             f'fill="none" role="img" aria-label="{esc(title)}"><title>{esc(title)}</title>'
@@ -76,10 +101,10 @@ def doc(w: int, h: int, title: str, body: str, style: str = "", serif: bool = Fa
 
 
 def write(name: str, content: str) -> None:
-    folder = ASSETS / VERSION
+    folder = ASSETS / VERSION if LANG == "en" else ASSETS / VERSION / LANG
     folder.mkdir(parents=True, exist_ok=True)
     (folder / name).write_text(content, encoding="utf-8")
-    print(f"  {VERSION}/{name:<24} {len(content.encode()) / 1024:7.1f} KB")
+    print(f"  {VERSION}/{"" if LANG == "en" else LANG + "/"}{name:<24} {len(content.encode()) / 1024:7.1f} KB")
 
 
 def anim(attr: str, dur: float, values, begin: float = 0, extra: str = "") -> str:
@@ -95,6 +120,7 @@ def card(w: int, h: int, rx: int = 22, fill: str = CARD, stroke: str = EDGE, x: 
 
 def pill(x: float, y: float, label: str, color: str = ACC, size: float = 11.5, dot: bool = True,
          pulse: bool = False, h: float = 28, fill_op: float = .08) -> tuple[str, float]:
+    label = tr(label)
     w = text_w(label, size, 1.3) + (40 if dot else 26)
     tx = x + (28 if dot else 13)
     out = [f'<rect x="{n(x)}" y="{n(y)}" width="{n(w)}" height="{h}" rx="{h / 2}" fill="{color}" '
@@ -111,6 +137,7 @@ def pill(x: float, y: float, label: str, color: str = ACC, size: float = 11.5, d
 
 
 def chip(x: float, y: float, label: str, size: float = 11.5, color: str = SOFT) -> tuple[str, float]:
+    label = tr(label)
     w = text_w(label, size, .2) + 24
     return (f'<rect x="{n(x)}" y="{n(y)}" width="{n(w)}" height="24" rx="12" fill="{CARD2}" stroke="{EDGE2}"/>'
             f'<text x="{n(x + 12)}" y="{n(y + 16)}" font-family="{SANS}" font-size="{size}" font-weight="600" '
@@ -119,6 +146,7 @@ def chip(x: float, y: float, label: str, size: float = 11.5, color: str = SOFT) 
 
 def t(x: float, y: float, s: str, size: float = 14, weight: int = 500, fill: str = SOFT,
       family: str = SANS, spacing: float = 0, anchor: str = "start", extra: str = "") -> str:
+    s = _tr_xml(s)
     ls = f' letter-spacing="{spacing}"' if spacing else ""
     an = f' text-anchor="{anchor}"' if anchor != "start" else ""
     return (f'<text x="{n(x)}" y="{n(y)}" font-family="{family}" font-size="{size}" font-weight="{weight}" '
